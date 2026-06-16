@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<!-- ============ SEO ============ -->
+<title>Poemen — Broad Comfort, for the Unseen Heart</title>
+<meta name="description" content="Quiet poems and slow, wordless music for the heart that keeps watch through the night — from the dark, toward first light.">
+<meta name="author" content="Poemen">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.poemen.art/">
+
+<!-- ============ Open Graph ============ -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Poemen">
+<meta property="og:title" content="Poemen — Broad Comfort, for the Unseen Heart">
+<meta property="og:description" content="Quiet poems and slow, wordless music for the heart that keeps watch through the night.">
+<meta property="og:url" content="https://www.poemen.art/">
+<!-- TODO: drop a 1200x630 image at images/og.png (your YouTube banner works well) -->
+<meta property="og:image" content="https://www.poemen.art/images/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- TODO: replace with Poemen's own Search Console verification tag -->
+<!-- <meta name="google-site-verification" content="..."> -->
+
+<!-- ============ Favicon (inline, zero-asset) — small light ============ -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%231A1714' d='M12 1c.4 4.9 1.7 6.2 6.6 6.6C13.7 8 12.4 9.3 12 14.2 11.6 9.3 10.3 8 5.4 7.6 10.3 7.2 11.6 5.9 12 1Z'/%3E%3C/svg%3E">
+
+<!-- ============ Fonts ============ -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --night:#0B0B0C; --night-2:#0E0D12; --twilight:#211E2A; --dusk:#4A4458;
+    --paper:#F1ECE6; --paper-2:#F6F2EC;
+    --ink:#1A1714; --ink-soft:#6B655F;
+    --light:#EFEDE9; --light-soft:rgba(239,237,233,.58);
+    --glow:#E6B566;            /* the one small light / first dawn — used sparingly */
+    --display:'Cinzel', Georgia, serif;
+    --body:'Cormorant Garamond', Georgia, serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{font-family:var(--body);color:var(--ink);background:var(--night);-webkit-font-smoothing:antialiased;line-height:1.6;}
+  a{color:inherit;text-decoration:none;}
+  svg{display:block;}
+  ::selection{background:rgba(230,181,102,.3);}
+  :focus-visible{outline:2px solid var(--glow);outline-offset:4px;border-radius:2px;}
+
+  .star{width:26px;height:26px;}
+  .star path{fill:var(--light);}
+
+  /* ---------- NIGHT · hero ---------- */
+  .hero{position:relative;min-height:100svh;background:var(--night);
+        display:flex;flex-direction:column;align-items:center;justify-content:center;
+        text-align:center;padding:120px 24px;overflow:hidden;}
+  .hero::before{content:"";position:absolute;top:34%;left:50%;width:680px;height:680px;
+                transform:translate(-50%,-50%);pointer-events:none;
+                background:radial-gradient(circle, rgba(230,181,102,.16) 0%, rgba(230,181,102,.05) 32%, transparent 62%);}
+  .hero-inner{position:relative;opacity:0;transform:translateY(14px);transition:opacity 1.1s ease,transform 1.1s ease;}
+  .hero-inner.in{opacity:1;transform:none;}
+  .hero .star{width:34px;height:34px;margin:0 auto 30px;}
+  .hero .star path{fill:#F4ECDC;}
+  .wordmark{font-family:var(--display);font-weight:500;color:var(--light);
+            font-size:clamp(42px,9vw,76px);letter-spacing:.2em;line-height:1;
+            text-indent:.2em;}                 /* offset the tracking so it stays optically centered */
+  .tagline{font-style:italic;color:var(--light-soft);font-size:clamp(17px,3.4vw,22px);
+           letter-spacing:.02em;margin-top:26px;}
+  .glow-pulse{animation:glow 6s ease-in-out infinite;}
+  @keyframes glow{0%,100%{filter:drop-shadow(0 0 10px rgba(230,181,102,.35));}
+                  50%{filter:drop-shadow(0 0 22px rgba(230,181,102,.6));}}
+
+  /* ---------- NIGHT · prose ---------- */
+  .prose{background:var(--night-2);color:var(--light);padding:clamp(80px,16vw,150px) 24px;}
+  .prose-col{max-width:27em;margin:0 auto;text-align:center;}
+  .prose-col p{font-size:clamp(19px,2.7vw,25px);line-height:1.75;margin:0 0 1.3em;color:rgba(239,237,233,.86);}
+  .prose-col p.dim{color:var(--light-soft);font-style:italic;font-size:clamp(17px,2.4vw,21px);margin-bottom:0;}
+
+  /* ---------- DAWN · the turn ---------- */
+  .dawn{position:relative;min-height:48vh;
+        background:linear-gradient(180deg,
+          var(--night-2) 0%, var(--twilight) 22%, var(--dusk) 45%,
+          #8E8694 64%, #C7BEC2 82%, var(--paper) 100%);
+        display:flex;align-items:center;justify-content:center;}
+  .dawn .star{width:22px;height:22px;}
+  .dawn .star path{fill:#F3E8D2;}
+  .dawn .horizon{filter:drop-shadow(0 0 16px rgba(230,181,102,.55));}
+
+  /* ---------- DAWN · switchboard ---------- */
+  .links{background:var(--paper);color:var(--ink);padding:clamp(72px,13vw,120px) 24px;text-align:center;}
+  .links-grid{display:flex;flex-direction:column;gap:clamp(34px,5vw,52px);max-width:30em;margin:0 auto;}
+  .link-item{display:block;}
+  .link-eyebrow{font-family:var(--display);font-size:12px;letter-spacing:.34em;
+                text-transform:uppercase;color:var(--ink-soft);}
+  .link-main{font-size:clamp(22px,4vw,30px);margin-top:8px;
+             border-bottom:1px solid transparent;display:inline-block;padding-bottom:2px;
+             transition:border-color .3s ease,color .3s ease;}
+  .link-item:hover .link-main, .link-item:focus-visible .link-main{border-color:var(--ink);}
+  .link-note{display:block;font-style:italic;color:var(--ink-soft);font-size:16px;margin-top:6px;}
+
+  /* ---------- MORNING · footer ---------- */
+  .foot{background:var(--paper);color:var(--ink-soft);text-align:center;
+        padding:0 24px clamp(56px,10vw,90px);}
+  .foot .star{width:18px;height:18px;margin:0 auto 22px;}
+  .foot .star path{fill:#C9B68F;}
+  .foot-line{font-style:italic;font-size:clamp(17px,2.6vw,21px);color:var(--ink);}
+  .foot-meta{font-family:var(--display);font-size:11px;letter-spacing:.3em;
+             text-transform:uppercase;color:var(--ink-soft);margin-top:20px;}
+
+  /* ---------- reveal (no-JS safe: visible by default) ---------- */
+  .js .reveal{opacity:0;transform:translateY(20px);}
+  .js .reveal.in{opacity:1;transform:none;transition:opacity 1s ease,transform 1s ease;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none!important;transition:none!important;}
+    .hero-inner,.js .reveal{opacity:1!important;transform:none!important;}
+  }
+</style>
+</head>
+<body>
+
+  <!-- NIGHT -->
+  <header class="hero">
+    <div class="hero-inner" id="heroInner">
+      <svg class="star glow-pulse" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.5 6.5 2 8 8.5 8.5C14 9 12.5 10.5 12 17 11.5 10.5 10 9 3.5 8.5 10 8 11.5 6.5 12 0Z"/></svg>
+      <h1 class="wordmark">POEMEN</h1>
+      <p class="tagline">Broad comfort, for the unseen heart.</p>
+    </div>
+  </header>
+
+  <!-- NIGHT · prose -->
+  <section class="prose">
+    <div class="prose-col reveal">
+      <p>Some things are carried quietly — through long nights, by people no one sees.</p>
+      <p>Poemen makes poems and slow, wordless music for those hours. Not loud comfort — only a small light, left burning beside you.</p>
+      <p class="dim">We never say what it is about. We let it sit beside you, and stay.</p>
+    </div>
+  </section>
+
+  <!-- DAWN · the turn -->
+  <section class="dawn" aria-hidden="true">
+    <svg class="star horizon" viewBox="0 0 24 24"><path d="M12 2c.4 5.6 1.7 6.9 7 7.3C13.7 9.7 12.4 11 12 16.6 11.6 11 10.3 9.7 5 9.3 10.3 8.9 11.6 7.6 12 2Z"/></svg>
+  </section>
+
+  <!-- DAWN · switchboard -->
+  <section class="links">
+    <nav class="links-grid reveal">
+      <!-- TODO: confirm IG handle — poemenart (universal) or poemen.art -->
+      <a class="link-item" href="https://www.youtube.com/@poemen.youtube" target="_blank" rel="noopener">
+        <span class="link-eyebrow">Listen</span>
+        <span class="link-main">Poems set to music</span>
+        <span class="link-note">on YouTube</span>
+      </a>
+      <a class="link-item" href="https://instagram.com/poemenart" target="_blank" rel="noopener">
+        <span class="link-eyebrow">Follow</span>
+        <span class="link-main">A poem at a time</span>
+        <span class="link-note">on Instagram</span>
+      </a>
+      <!-- TODO: set up hello@poemen.art forwarding (Cloudflare Email Routing) or swap to your inbox -->
+      <a class="link-item" href="mailto:hello@poemen.art">
+        <span class="link-eyebrow">Letters</span>
+        <span class="link-main">A quiet note, now and then</span>
+        <span class="link-note">by email</span>
+      </a>
+      <!-- Books — add when Vigil Vol.1 is live:
+      <a class="link-item" href="#"><span class="link-eyebrow">Read</span><span class="link-main">The books</span><span class="link-note">on Amazon</span></a>
+      -->
+    </nav>
+  </section>
+
+  <!-- MORNING -->
+  <footer class="foot">
+    <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c.3 4.9 1.5 6.1 6.3 6.4C13.5 9.7 12.3 10.9 12 15.7 11.7 10.9 10.5 9.7 5.7 9.4 10.5 9.1 11.7 7.9 12 3Z"/></svg>
+    <p class="foot-line">From the dark, toward first light.</p>
+    <p class="foot-meta">© 2026 Poemen</p>
+  </footer>
+
+  <script>
+    document.documentElement.classList.add('js');
+    var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // hero in
+    requestAnimationFrame(function(){ document.getElementById('heroInner').classList.add('in'); });
+    // scroll reveals
+    if (!rm && 'IntersectionObserver' in window){
+      var io = new IntersectionObserver(function(es){
+        es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, {threshold:.18});
+      document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+    } else {
+      document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+    }
+  </script>
+</body>
+</html>
